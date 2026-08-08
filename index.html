@@ -195,6 +195,45 @@
   .season .s-pct.hot{color:#7ef0b0;border-color:rgba(0,225,122,.35);background:rgba(0,225,122,.08)}
   .season .s-meta{font-size:13px;color:var(--muted)} .season .s-meta b{color:var(--text)}
 
+  /* Leaderboards */
+  .lb-metrics{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .lb-list{display:grid;gap:7px}
+  .lb-row{display:grid;grid-template-columns:34px 1fr 96px;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer;transition:.12s;backdrop-filter:blur(6px)}
+  .lb-row:hover{border-color:var(--green);background:rgba(0,225,122,.05)}
+  .lb-rank{font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--faint);text-align:center}
+  .lb-row.top1{border-color:rgba(255,209,102,.4);background:linear-gradient(90deg,rgba(255,209,102,.08),var(--panel) 60%)}
+  .lb-name{display:flex;align-items:center;gap:10px;min-width:0}
+  .lb-name .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%}
+  .lb-name .track{flex:1;height:7px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden;min-width:40px}
+  .lb-name .track i{display:block;height:100%;background:linear-gradient(90deg,var(--green-2),var(--green));border-radius:5px}
+  .lb-row.top1 .lb-name .track i{background:linear-gradient(90deg,var(--gold-2),var(--gold))}
+  .lb-val{font-family:var(--font-display);font-weight:700;font-size:17px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+
+  /* Compare */
+  .cmp-grid{display:grid;grid-template-columns:1fr 264px;gap:16px;align-items:start}
+  .cmp-pickers{display:flex;gap:10px;margin-bottom:16px}
+  .cmp-pick{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+  .cmp-pick label{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+  .cmp-pick.a label{color:var(--green)} .cmp-pick.b label{color:var(--gold)}
+  select.sel{width:100%;background:var(--panel-hi);border:1px solid var(--line-2);border-radius:10px;color:var(--text);font-family:var(--font-body);font-size:14px;padding:9px 11px;cursor:pointer}
+  select.sel:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-glow)}
+  .cmp-rows{display:flex;flex-direction:column;gap:12px}
+  .cmp-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .cmp-head .cmp-lbl{color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-size:10.5px}
+  .cmp-head .cmp-a,.cmp-head .cmp-b{font-family:var(--font-display);font-size:17px;font-variant-numeric:tabular-nums;color:var(--faint);letter-spacing:.3px}
+  .cmp-head .cmp-a.win{color:var(--green)} .cmp-head .cmp-b.win{color:var(--gold)}
+  .cmp-bar{display:flex;gap:3px;margin-top:5px}
+  .cmp-bar .half{flex:1;height:8px;display:flex;background:rgba(255,255,255,.05);border-radius:5px;overflow:hidden}
+  .cmp-bar .half.l{justify-content:flex-end}
+  .cmp-bar .half i{height:100%;transition:width .4s ease}
+  .cmp-bar .half.l i{background:var(--green);border-radius:5px 0 0 5px}
+  .cmp-bar .half.r i{background:var(--gold);border-radius:0 5px 5px 0}
+  .cmp-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 10px 12px;backdrop-filter:blur(6px)}
+  .cmp-legend{display:flex;justify-content:center;gap:16px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+  .cmp-legend span{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+  .cmp-legend i{width:10px;height:10px;border-radius:3px;flex:none}
+  @media(max-width:820px){.cmp-grid{grid-template-columns:1fr}.cmp-side{order:-1}}
+
   footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
   footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--faint)}
   .status{display:inline-flex;align-items:center;gap:8px}
@@ -258,6 +297,12 @@
   </section>
 
   <section>
+    <div class="sec-head"><h2><span class="dot">▸</span>Leaderboards</h2><span class="hint">pick a stat · tap a player for their card</span></div>
+    <div class="lb-metrics" id="lbMetrics"></div>
+    <div class="lb-list" id="lbList"></div>
+  </section>
+
+  <section>
     <div class="sec-head"><h2><span class="dot">▸</span>Squad</h2><span class="hint">tap a column to sort · tap a name for the full card</span></div>
     <div class="squad-grid">
       <div>
@@ -277,6 +322,23 @@
         <div class="radar-wrap"><canvas id="radar" width="240" height="200" style="width:240px;height:200px"></canvas></div>
         <div class="s-grid" id="spGrid"></div>
         <button class="fullbtn" id="fullBtn">Full player card ▸</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2><span class="dot">▸</span>Compare Players</h2><span class="hint">head to head</span></div>
+    <div class="cmp-grid">
+      <div>
+        <div class="cmp-pickers">
+          <div class="cmp-pick a"><label>Player A</label><select class="sel" id="cmpA"></select></div>
+          <div class="cmp-pick b"><label>Player B</label><select class="sel" id="cmpB"></select></div>
+        </div>
+        <div class="cmp-rows" id="cmpRows"></div>
+      </div>
+      <div class="cmp-side">
+        <div class="radar-wrap"><canvas id="cmpRadar" width="260" height="230" style="width:260px;height:230px"></canvas></div>
+        <div class="cmp-legend" id="cmpLegend"></div>
       </div>
     </div>
   </section>
@@ -357,11 +419,30 @@ function playerFromArray(a){
 function derive(p){
   p.ga=p.goals+p.assists; p.gpm=p.mp?p.goals/p.mp:0; p.apm=p.mp?p.assists/p.mp:0;
   p.tpm=p.mp?p.tackles/p.mp:0; p.gapm=p.mp?p.ga/p.mp:0; p.motmpm=p.mp?p.motm/p.mp:0;
-  p.ppm=p.mp?p.passes/p.mp:0; p.motmRate=p.mp?p.motm/p.mp*100:0; return p;
+  p.ppm=p.mp?p.passes/p.mp:0; p.motmRate=p.mp?p.motm/p.mp*100:0;
+  p.redRate=p.mp?p.reds/p.mp*100:0; p.defCSrate=p.mp?p.defCS/p.mp*100:0; p.gkCSrate=p.mp?p.gkCS/p.mp*100:0;
+  return p;
 }
+
+/* Shared metric registry (leaderboards + compare use the same defs) */
+const METRICS=[
+ {key:"goals",label:"Goals"},{key:"assists",label:"Assists"},{key:"ga",label:"Goals + Assists"},
+ {key:"gpm",label:"Goals / match",dec:2},{key:"apm",label:"Assists / match",dec:2},{key:"gapm",label:"G+A / match",dec:2},
+ {key:"shotPct",label:"Shot success",suf:"%"},{key:"rating",label:"Avg rating",dec:1},
+ {key:"motm",label:"Man of the match"},{key:"motmRate",label:"MOTM rate",dec:0,suf:"%"},
+ {key:"win",label:"Win rate",suf:"%"},{key:"mp",label:"Appearances"},
+ {key:"passes",label:"Passes",loc:true},{key:"ppm",label:"Passes / match",dec:1},{key:"passPct",label:"Pass success",suf:"%"},
+ {key:"tackles",label:"Tackles"},{key:"tpm",label:"Tackles / match",dec:2},{key:"tackPct",label:"Tackle success",suf:"%"},
+ {key:"defCS",label:"Def clean sheets"},{key:"gkCS",label:"GK clean sheets"},
+ {key:"reds",label:"Red cards",lo:true},{key:"ovr",label:"Overall"},
+];
+function metricByKey(k){return METRICS.find(m=>m.key===k);}
+function mfmt(v,m){ if(v==null)return "—"; if(m.loc)return Math.round(v).toLocaleString();
+  return (m.dec?v.toFixed(m.dec):(""+Math.round(v)))+(m.suf||""); }
 
 /* ============ STATE ============ */
 let DATA=null, players=[], sortKey="ga", sortDir=-1, filter="ALL", query="", selected=null, comp="league", lastFocus=null;
+let lbKey="goals", cmpA=null, cmpB=null;
 const posName={FWD:"Forward",MID:"Midfielder",DEF:"Defender",GK:"Goalkeeper"};
 const posLabel={ALL:"All",FWD:"Forwards",MID:"Midfielders",DEF:"Defenders",GK:"Keepers"};
 
@@ -376,8 +457,8 @@ function renderAll(data,{animate=false}={}){
   renderDonut(data.club,animate);
   renderGoals(data.club,animate);
   renderCompSeg(); renderForm();
-  renderAwards(); renderChips(); renderTableHead(); renderTable(); renderSpot();
-  renderSeasons(data.seasons);
+  renderAwards(); renderLeaderboard(); renderChips(); renderTableHead(); renderTable(); renderSpot();
+  renderCompare(); renderSeasons(data.seasons);
 }
 function renderHeader(c,animate){
   document.getElementById("crest").textContent=c.crest||initials(c.name);
@@ -534,19 +615,64 @@ function renderSpot(){
     ["Apps",p.mp],["Win %",p.win+"%"],["MOTM",p.motm],
     ["G+A / match",p.gapm.toFixed(2)],["Pass %",p.passPct+"%"],["Tackles",p.tackles]];
   document.getElementById("spGrid").innerHTML=cells.map(([l,v])=>`<div class="stat"><div class="sv">${v}</div><div class="sl">${l}</div></div>`).join("");
-  drawRadar(p,document.getElementById("radar"),240,200);
+  drawRadar(document.getElementById("radar"),240,200,[{p,stroke:getVar("--green"),fill:"rgba(0,225,122,.22)"}]);
 }
-function drawRadar(p,c,W,H){
+function drawRadar(c,W,H,entries){
   const maxes=RADAR_AXES.map(ax=>Math.max(...players.map(ax.f),0.0001));
   const x=c.getContext("2d"),dpr=window.devicePixelRatio||1;
   c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-  const cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-28,n=RADAR_AXES.length;x.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-30,n=RADAR_AXES.length;x.clearRect(0,0,W,H);
   for(let ring=1;ring<=4;ring++){x.beginPath();for(let i=0;i<=n;i++){const a=-Math.PI/2+i*2*Math.PI/n,rr=R*ring/4;const px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;i?x.lineTo(px,py):x.moveTo(px,py);}x.strokeStyle="rgba(255,255,255,.07)";x.lineWidth=1;x.stroke();}
   for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.strokeStyle="rgba(255,255,255,.07)";x.stroke();
     x.fillStyle=getVar("--faint");x.font="600 9px "+getVar("--font-body");x.textAlign="center";x.textBaseline="middle";x.fillText(RADAR_AXES[i].lbl,cx+Math.cos(a)*(R+15),cy+Math.sin(a)*(R+11));}
-  x.beginPath();RADAR_AXES.forEach((ax,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;const val=Math.max(.04,Math.min(1,ax.f(p)/maxes[i]));const px=cx+Math.cos(a)*R*val,py=cy+Math.sin(a)*R*val;i?x.lineTo(px,py):x.moveTo(px,py);});
-  x.closePath();x.fillStyle="rgba(0,225,122,.22)";x.fill();x.strokeStyle=getVar("--green");x.lineWidth=2;x.stroke();
-  RADAR_AXES.forEach((ax,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;const val=Math.max(.04,Math.min(1,ax.f(p)/maxes[i]));x.beginPath();x.arc(cx+Math.cos(a)*R*val,cy+Math.sin(a)*R*val,2.6,0,7);x.fillStyle=getVar("--green");x.fill();});
+  entries.forEach(({p,stroke,fill})=>{
+    x.beginPath();RADAR_AXES.forEach((ax,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;const val=Math.max(.04,Math.min(1,ax.f(p)/maxes[i]));const px=cx+Math.cos(a)*R*val,py=cy+Math.sin(a)*R*val;i?x.lineTo(px,py):x.moveTo(px,py);});
+    x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle=stroke;x.lineWidth=2;x.stroke();
+    RADAR_AXES.forEach((ax,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;const val=Math.max(.04,Math.min(1,ax.f(p)/maxes[i]));x.beginPath();x.arc(cx+Math.cos(a)*R*val,cy+Math.sin(a)*R*val,2.6,0,7);x.fillStyle=stroke;x.fill();});
+  });
+}
+function renderLeaderboard(){
+  const LB_KEYS=["goals","assists","ga","rating","motm","win","mp","gpm","shotPct","passes","passPct","tackles","tackPct","gkCS","reds"];
+  if(!LB_KEYS.includes(lbKey))lbKey="goals";
+  const box=document.getElementById("lbMetrics");
+  box.innerHTML=LB_KEYS.map(k=>`<button class="chip ${k===lbKey?'on':''}" data-lb="${k}">${metricByKey(k).label}</button>`).join("");
+  box.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{lbKey=b.dataset.lb;renderLeaderboard();});
+  const m=metricByKey(lbKey);
+  const ranked=[...players].sort((a,b)=>b[lbKey]-a[lbKey]);
+  const max=Math.max(...ranked.map(p=>p[lbKey]),0.0001);
+  document.getElementById("lbList").innerHTML=ranked.map((p,i)=>{
+    const rank=i<3?["🥇","🥈","🥉"][i]:(i+1);
+    const w=Math.max(3,(p[lbKey]/max)*100);
+    return `<div class="lb-row ${i<3?'top'+(i+1):''}" data-name="${p.name}">
+      <span class="lb-rank">${rank}</span>
+      <span class="lb-name"><span class="nm">${p.name}</span><span class="badge ${p.pos}">${p.pos}</span><span class="track"><i style="width:${w}%"></i></span></span>
+      <span class="lb-val">${mfmt(p[lbKey],m)}</span></div>`;
+  }).join("");
+  document.querySelectorAll("#lbList .lb-row").forEach(r=>r.onclick=()=>{const p=players.find(x=>x.name===r.dataset.name);selected=p;renderSpot();renderTable();openModal(p);});
+}
+function renderCompare(){
+  if(!cmpA||!players.find(p=>p.name===cmpA)) cmpA=(players[0]||{}).name;
+  if(!cmpB||!players.find(p=>p.name===cmpB)) cmpB=(players[1]||players[0]||{}).name;
+  const selA=document.getElementById("cmpA"),selB=document.getElementById("cmpB");
+  const opts=players.map(p=>`<option value="${p.name}">${p.name} · ${p.ovr} ${p.pos}</option>`).join("");
+  selA.innerHTML=opts;selB.innerHTML=opts;selA.value=cmpA;selB.value=cmpB;
+  const A=players.find(p=>p.name===cmpA),B=players.find(p=>p.name===cmpB);
+  if(!A||!B)return;
+  const CMP_KEYS=["goals","assists","gapm","rating","motm","win","shotPct","passPct","tackles","tpm","mp","reds"];
+  document.getElementById("cmpRows").innerHTML=CMP_KEYS.map(k=>{
+    const m=metricByKey(k),av=A[k],bv=B[k],mx=Math.max(av,bv,0.0001);
+    const aWin=av!==bv&&(m.lo?av<bv:av>bv), bWin=av!==bv&&(m.lo?bv<av:bv>av);
+    return `<div class="cmp-row"><div class="cmp-head">
+      <span class="cmp-a ${aWin?'win':''}">${mfmt(av,m)}</span>
+      <span class="cmp-lbl">${m.label}</span>
+      <span class="cmp-b ${bWin?'win':''}">${mfmt(bv,m)}</span></div>
+      <div class="cmp-bar"><div class="half l"><i style="width:${av/mx*100}%"></i></div><div class="half r"><i style="width:${bv/mx*100}%"></i></div></div></div>`;
+  }).join("");
+  document.getElementById("cmpLegend").innerHTML=
+    `<span><i style="background:var(--green)"></i>${A.name}</span><span><i style="background:var(--gold)"></i>${B.name}</span>`;
+  drawRadar(document.getElementById("cmpRadar"),260,230,[
+    {p:A,stroke:getVar("--green"),fill:"rgba(0,225,122,.20)"},
+    {p:B,stroke:getVar("--gold"),fill:"rgba(255,209,102,.16)"}]);
 }
 function renderSeasons(seasons){
   document.getElementById("seasons").innerHTML=(seasons||[]).map(s=>
@@ -561,19 +687,20 @@ function openModal(p){
   document.getElementById("mName").textContent=p.name;
   document.getElementById("mSub").textContent=`${posName[p.pos]||p.pos} · OVR ${p.ovr}`+(p.height?` · ${p.height.toFixed(2)} m`:"");
   const G=[
-   ["Overview",[["Appearances",p.mp],["Win %",p.win+"%"],["Avg rating",p.rating.toFixed(1)],
+   ["Overview",[["Overall",p.ovr],["Appearances",p.mp],["Win %",p.win+"%"],["Avg rating",p.rating.toFixed(1)],
      ["MOTM",p.motm],["MOTM rate",Math.round(p.motmRate)+"%"],["Height",p.height?p.height.toFixed(2)+" m":"—"]]],
    ["Attack",[["Goals",p.goals],["Goals / match",p.gpm.toFixed(2)],["Shot success",p.shotPct+"%"],
-     ["Assists",p.assists],["Assists / match",p.apm.toFixed(2)],["G + A",p.ga]]],
+     ["Assists",p.assists],["Assists / match",p.apm.toFixed(2)],["G + A",p.ga],["G+A / match",p.gapm.toFixed(2)]]],
    ["Team play",[["Passes",p.passes.toLocaleString()],["Passes / match",p.ppm.toFixed(1)],["Pass success",p.passPct+"%"]]],
-   ["Defence & goalkeeping",[["Tackles",p.tackles],["Tackles / match",p.tpm.toFixed(2)],["Tackle success",p.tackPct+"%"],
-     ["Red cards",p.reds],["Def clean sheets",p.defCS],["GK clean sheets",p.gkCS]]],
+   ["Defence",[["Tackles",p.tackles],["Tackles / match",p.tpm.toFixed(2)],["Tackle success",p.tackPct+"%"],
+     ["Red cards",p.reds],["Red card rate",p.redRate.toFixed(1)+"%"],["Def clean sheets",p.defCS]]],
+   ["Goalkeeping",[["GK clean sheets",p.gkCS],["GK CS rate",p.gkCSrate.toFixed(1)+"%"]]],
   ];
   document.getElementById("mGroups").innerHTML=G.map(([title,cells])=>
     `<div class="m-group"><h4>${title}</h4><div class="m-stats">`+
     cells.map(([l,v])=>`<div class="m-cell"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")+
     `</div></div>`).join("");
-  drawRadar(p,document.getElementById("mRadar"),220,190);
+  drawRadar(document.getElementById("mRadar"),220,190,[{p,stroke:getVar("--green"),fill:"rgba(0,225,122,.22)"}]);
   lastFocus=document.activeElement;
   document.getElementById("overlay").classList.add("open");
   document.getElementById("mClose").focus();
@@ -639,6 +766,8 @@ setStatus("off","Snapshot · "+SNAPSHOT.meta.updated);
 document.getElementById("search").oninput=e=>{query=e.target.value.toLowerCase().trim();renderTable();};
 document.getElementById("refreshBtn").onclick=()=>loadLive(true);
 document.getElementById("fullBtn").onclick=()=>selected&&openModal(selected);
+document.getElementById("cmpA").onchange=e=>{cmpA=e.target.value;renderCompare();};
+document.getElementById("cmpB").onchange=e=>{cmpB=e.target.value;renderCompare();};
 document.getElementById("mClose").onclick=closeModal;
 document.getElementById("overlay").onclick=e=>{if(e.target.id==="overlay")closeModal();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
