@@ -256,7 +256,7 @@
   <header class="top">
     <div class="crest"><span id="crest">MU</span></div>
     <div class="id">
-      <div class="eyebrow">EA Sports FC 26 · Pro Clubs · Current Gen</div>
+      <div class="eyebrow">EA Sports FC 27 · Pro Clubs · Current Gen</div>
       <h1 id="clubName">Mais Uma</h1>
       <div class="tags" id="clubTags"></div>
     </div>
@@ -351,7 +351,7 @@
   <footer>
     <span class="status"><span class="blip" id="blip"></span><span id="status">Loading…</span>
       <button class="refresh" id="refreshBtn" title="Fetch latest">↻ Refresh</button></span>
-    <span>Data via <a href="https://proclubshead.com/26/club/gen5-20089/" target="_blank" rel="noopener">proclubshead.com</a> / EA Sports API · not affiliated with EA</span>
+    <span>Data via <a href="https://proclubshead.com/27/club/gen5/16980/" target="_blank" rel="noopener">proclubshead.com</a> / EA Sports API · not affiliated with EA</span>
   </footer>
 </div>
 
@@ -376,40 +376,30 @@ const reduce = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 /* ============ SNAPSHOT (fallback when the live helper isn't running) ============ */
 const SNAPSHOT = {
-  meta:{updated:"8 Aug 2026"},
-  club:{name:"Mais Uma",crest:"MU",skill:2140,tier:"World Renowned",bestDiv:2,
-    wins:427,draws:99,losses:290,gf:2359,ga:1849,unbeaten:13,winStreak:8,stadium:"Emirates Stadium",
-    gamesTotal:816,gamesLeague:750,gamesPlayoff:66},
+  meta:{updated:"12 Oct 2026"},
+  club:{name:"Mais Uma",crest:"MU",skill:1805,tier:"Hometown Heroes",bestDiv:"None",
+    wins:52,draws:7,losses:24,gf:208,ga:149,unbeaten:1,winStreak:1,stadium:"Gillette Stadium",
+    gamesTotal:83,gamesLeague:83,gamesPlayoff:0},
   players:[
    // name,pos,ovr,mp,win,rating,motm,goals,assists,passes,passPct,tackles,tackPct,reds,shotPct,gkCS,defCS,height
-   ["ChicoLocco93","FWD",90,475,57,8.0,92,473,264,7061,81,430,34,1,39,1,1,1.81],
-   ["Tiggles_gomes9","FWD",88,428,57,7.9,59,407,261,4693,79,534,20,1,35,0,0,1.75],
-   ["DCDA16","FWD",87,385,57,7.8,54,203,289,5412,76,363,16,2,33,0,1,1.75],
-   ["Santi-_-ago77","MID",85,763,52,8.3,172,426,424,16071,80,984,28,15,36,0,0,1.75],
-   ["MatthewVN21","FWD",84,155,53,6.5,2,53,23,1269,74,60,27,0,29,0,1,1.75],
-   ["Snr_PabloQuito","MID",84,203,52,7.4,17,93,85,2864,82,147,13,0,33,0,1,1.74],
-   ["The_Arsenist_","FWD",84,301,52,7.5,12,114,104,3754,76,273,16,6,32,0,2,1.75],
-   ["Timothyar1996","MID",84,290,58,7.7,34,71,115,4462,80,486,27,1,26,0,2,1.75],
-   ["RickyMamZ","FWD",83,104,40,6.4,0,43,30,578,72,29,4,1,22,1,0,1.75],
-   ["Sardinha777","MID",82,57,40,6.9,1,21,16,599,78,23,11,0,23,0,0,1.75],
-   ["ChunderMcGee","FWD",81,10,70,6.3,0,2,1,54,73,3,17,0,33,0,0,1.77],
-   ["buffmanohjeah","MID",78,66,68,7.1,2,17,12,675,78,43,17,1,26,0,0,1.88],
-   ["MrMoneo4_0","MID",78,125,59,7.3,4,10,17,1654,79,189,20,8,22,0,1,1.82],
-   ["Tsubilinki","MID",78,489,52,7.6,47,208,179,6738,81,519,19,19,31,7,6,1.88],
-   ["Rafcat88","FWD",77,10,40,7.0,0,2,4,111,69,8,18,0,10,0,0,1.74],
-   ["BaranC10","MID",76,20,65,7.0,0,7,6,203,79,16,12,1,31,0,0,1.75],
-   ["DonVito_Official","FWD",74,6,33,7.8,0,8,2,92,89,3,10,0,26,0,0,1.81],
+   ["Santi-_-ago77","FWD",75,83,62,8.2,21,52,47,1810,75,123,46,2,47,0,0,1.69],
+   ["ChicoLocco93","MID",78,52,69,7.9,15,43,41,934,79,95,54,0,44,0,0,1.75],
+   ["buffmanohjeah","FWD",73,66,68,7.6,12,43,23,952,77,122,27,1,32,1,0,1.88],
+   ["Tiggles_gomes9","FWD",76,23,78,7.2,3,16,12,248,72,40,24,1,37,0,0,1.83],
+   ["MatthewVN21","FWD",82,17,47,7.0,0,11,5,152,76,11,14,0,22,0,0,1.86],
+   ["The_Arsenist_","FWD",78,15,73,6.5,0,8,7,119,68,17,32,0,29,0,0,1.75],
+   ["Snr_PabloQuito","FWD",74,19,73,6.5,0,5,5,202,75,18,21,0,35,0,0,1.75],
+   ["DCDA16","FWD",76,12,66,6.2,1,3,6,96,66,5,17,0,27,0,0,1.85],
+   ["RickyMamZ","FWD",80,17,64,5.4,1,5,2,93,67,4,8,0,50,0,0,1.82],
+   ["Timothyar1996","MID",76,11,90,7.7,0,1,5,170,81,18,33,0,16,0,0,1.75],
+   ["MrMoneo4_0","MID",74,1,0,7.7,0,0,0,24,70,1,12,0,0,0,0,1.82],
   ].map(playerFromArray),
   comps:{
-    league:{label:"League",played:750,form:[["W","6-1"],["D","4-4"],["W","2-1"],["W","3-1"],["W","7-4"],["W","5-4"],["L","2-4"],["L","0-5"],["L","1-2"],["L","2-7"]]},
-    playoff:{label:"Playoff",played:66,form:[["W","5-4"],["W","7-0"],["W","3-1"],["W","4-3"],["W","7-4"],["W","5-3"],["W","3-1"]]},
+    league:{label:"League",played:83,form:[["W","3-1"],["L","1-2"],["W","5-1"],["W","2-1"],["W","5-1"],["W","4-0"],["W","1-0"],["W","3-0"],["L","2-3"],["W","2-1"]]},
+    playoff:{label:"Playoff",played:0,form:[]},
     friendly:{label:"Friendly",played:0,form:[]},
   },
-  seasons:[
-    {t:"Season 10",pct:"Top 25%",div:3,grp:"Mid-Table",hot:false},
-    {t:"Season 9",pct:"Top 10%",div:2,grp:"Competitive",hot:true},
-    {t:"Season 7",pct:"Top 25%",div:4,grp:"Mid-Table",hot:false},
-  ]
+  seasons:[]
 };
 function playerFromArray(a){
   return {name:a[0],pos:a[1],ovr:+a[2],mp:+a[3],win:+a[4],rating:+a[5],motm:+a[6],goals:+a[7],
@@ -675,7 +665,13 @@ function renderCompare(){
     {p:B,stroke:getVar("--gold"),fill:"rgba(255,209,102,.16)"}]);
 }
 function renderSeasons(seasons){
-  document.getElementById("seasons").innerHTML=(seasons||[]).map(s=>
+  const el=document.getElementById("seasons");
+  if(!seasons||!seasons.length){
+    el.innerHTML=`<div class="season" style="grid-column:1/-1;text-align:center">
+      <div class="s-meta">No playoff appearances yet — the club's first FC 27 playoff finishes will show up here. 🏆</div></div>`;
+    return;
+  }
+  el.innerHTML=seasons.map(s=>
     `<div class="season"><div class="s-ttl">${s.t}</div>
      <div class="s-pct ${s.hot?'hot':''}">${s.pct}</div>
      <div class="s-meta">Division <b>${s.div}</b> · <b>${s.grp}</b></div></div>`).join("");
